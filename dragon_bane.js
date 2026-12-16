@@ -109,8 +109,8 @@ const monsters = [
       }
   ];
 
-const DRAGON = monsters.findIndex(monster => monster.name === "Dragon");
-const MIMIC = monsters.findIndex(monster => monster.name === "Mimic");
+const DRAGON = monsters.find(monster => monster.name === "Dragon");
+const MIMIC = monsters.find(monster => monster.name === "Mimic");
 
 const locations = {
   town: {
@@ -324,42 +324,34 @@ function sellWeapon() {
 }
 
 function fightMimic() {
-    fighting = MIMIC;
-    goFight();
+    goFight(MIMIC);
 }
 
 function fightRandomMonster() {
-  const nonDragonMonsters = monsters.filter(
-    monster => monster.name !== "Dragon" && monster.name !== "Mimic"
-);
-  const randomIndex = Math.floor(Math.random() * nonDragonMonsters.length);
-  fighting = monsters.indexOf(nonDragonMonsters[randomIndex]);
-  goFight();
+  const caveMonsters = monsters.filter(monster => monster !== DRAGON && monster !== MIMIC);
+  goFight(caveMonsters[Math.floor(Math.random() * caveMonsters.length)]);
 }
 
 function fightDragon() {
-  fighting = DRAGON;
-  goFight();
+  goFight(DRAGON);
 }
 
-function goFight() {
-  update(fighting === DRAGON ? locations.fightDragon : locations.fight);
+function goFight(monster) {
+  update(monster === DRAGON ? locations.fightDragon : locations.fight);
   monsterStats.style.display = "block";
-  if (fighting === MIMIC) {
+  if (monster === MIMIC) {
     text.innerHTML = "Oh no! It was a mimic disguised as a treasure chest!";
-  } else {
-    text.innerHTML = "You are fighting a monster.";
   }
-  monsterHealth = monsters[fighting].health;
-  monsterName.innerText = monsters[fighting].name;
+  monsterHealth = monster.health;
+  monsterName.innerText = monster.name;
   monsterHealthText.innerText = monsterHealth;
-  monsterImage.src = monsters[fighting].img;
+  monsterImage.src = monster.img;
 }
 
 function attack() {
-  text.innerText = "The " + monsters[fighting].name + " attacks.";
+  text.innerText = "The " + monster.name + " attacks.";
   text.innerText += " You attack it with your " + weapons[currentWeapon].name + ".";
-  health -= getMonsterAttackValue(monsters[fighting].level);
+  health -= getMonsterAttackValue(monster.level);
   if (isMonsterHit()) {
     monsterHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;    
   } else {
@@ -370,7 +362,7 @@ function attack() {
   if (health <= 0) {
     lose();
   } else if (monsterHealth <= 0) {
-    if (fighting === DRAGON) {
+    if (monster === DRAGON) {
       winGame();
     } else {
       defeatMonster();
@@ -392,8 +384,8 @@ function isMonsterHit() {
 }
 
 function defeatMonster() {
-  const goldGained = Math.floor(monsters[fighting].level * 6.7);
-  const xpGained = monsters[fighting].level;
+  const goldGained = Math.floor(monster.level * 6.7);
+  const xpGained = monster.level;
   gold += goldGained;
   xp += xpGained;
   goldText.innerText = gold;
