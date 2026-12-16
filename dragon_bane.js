@@ -318,6 +318,9 @@ function update(location) {
     const nextWeapon = weapons[currentWeapon + 1]; // Get the next weapon
     const nextWeaponCost = nextWeapon.power * 2.5; // Calculate the cost based on weapon power
     button2.innerText = "Buy " + nextWeapon.name + " (" + nextWeaponCost + " gold)"; // Update the button text with weapon name and cost
+  } else if (location.name === "store") { // no better weapon to buy, so offer to sell instead
+    button2.innerText = "Sell weapon for 15 gold";
+    button2.onclick = sellWeapon;
   }
 
   // Update location text
@@ -357,30 +360,23 @@ function buyHealth() {
 }
 
 function buyWeapon() {
-  if (currentWeapon < weapons.length - 1) {
+  // Calculate the next weapon's cost
+  const nextWeapon = weapons[currentWeapon + 1];
+  const nextWeaponCost = nextWeapon.power * 2.5;
 
-    // Calculate the next weapon's cost
-    const nextWeapon = weapons[currentWeapon + 1];
-    const nextWeaponCost = nextWeapon.power * 2.5;
+  if (gold >= nextWeaponCost) {
+    gold -= nextWeaponCost;
+    currentWeapon++;
+    goldText.innerText = gold;
+    update(locations[1]); // refresh the button first, because this also resets the text
+    let newWeapon = weapons[currentWeapon].name;
+    text.innerText = "You now have a " + newWeapon + ".";
+    inventory.push(" " + newWeapon);
+    text.innerText += " In your inventory you have: " + inventory;
+    weapon.innerText = weapons[currentWeapon].name;
 
-    if (gold >= nextWeaponCost) {
-      gold -= nextWeaponCost;
-      currentWeapon++;
-      goldText.innerText = gold;
-      update(locations[1]); // refresh the button first, because this also resets the text
-      let newWeapon = weapons[currentWeapon].name;
-      text.innerText = "You now have a " + newWeapon + ".";
-      inventory.push(" " + newWeapon);
-      text.innerText += " In your inventory you have: " + inventory;
-      weapon.innerText = weapons[currentWeapon].name;
-
-    } else {
-      text.innerText = "You do not have enough gold to buy a new weapon.";
-    }
   } else {
-    text.innerText = "You already have the most powerful weapon!";
-    button2.innerText = "Sell weapon for 15 gold";
-    button2.onclick = sellWeapon;
+    text.innerText = "You do not have enough gold to buy a new weapon.";
   }
 }
 
