@@ -10,7 +10,7 @@ let currentRoom;
 let justFoundChest;
 let poisonTimer;
 
-const button1 = document.querySelector('#button1');
+const button1 = document.querySelector("#button1");
 const button2 = document.querySelector("#button2");
 const button3 = document.querySelector("#button3");
 const button4 = document.querySelector("#button4");
@@ -25,194 +25,198 @@ const monsterHealthText = document.querySelector("#monsterHealth");
 const locationImage = document.querySelector("#locationImage");
 
 const weapons = [
-    { name: 'Paper Clip', power: 6 },
-    { name: 'Stick', power: 10 },
-    { name: 'Dagger', power: 26 },
-    { name: 'Nunchucks', power: 34 },
-    { name: 'Cross Bow', power: 40 },
-    { name: 'Sword', power: 50 },
-    { name: 'Halberd', power: 60 },
-    { name: 'Battle Axe', power: 76 },
-    { name: 'Lightsaber', power: 100 }
-  ];
+  { name: "Paper Clip", power: 6 },
+  { name: "Stick", power: 10 },
+  { name: "Dagger", power: 26 },
+  { name: "Nunchucks", power: 34 },
+  { name: "Cross Bow", power: 40 },
+  { name: "Sword", power: 50 },
+  { name: "Halberd", power: 60 },
+  { name: "Battle Axe", power: 76 },
+  { name: "Lightsaber", power: 100 },
+];
 
 const monsters = [
-    {
-      name: "Slime",
-      level: 2,
-      health: 15,
-      img: "images/slime.jpg"
-    },
-    {
-      name: "Giant Bat",
-      level: 3,
-      health: 25,
-      img: "images/giant-bat.jpg"
-    },
-    {
-      name: "Worm",
-      level: 4,
-      health: 30,
-      img: "images/worm.jpg"
-    },
-    {
-      name: "Mutant Rooster",
-      level: 5,
-      health: 35,
-      img: "images/mutant-rooster.jpg"
-    },
-    {
-      name: "Cave Spider",
-      level: 7,
-      health: 50,
-      img: "images/cave-spider.jpg"
-    },
-    {
-      name: "Cave Stalker",
-      level: 8,
-      health: 60,
-      img: "images/cave-stalker.jpg"
-    },
-    {
-      name: "Stone Golem",
-      level: 9,
-      health: 70,
-      img: "images/stone-golem.jpg"
-    },
-    {
-      name: "Cave Troll",
-      level: 10,
-      health: 80,
-      img: "images/cave-troll.jpg"
-    },
-    {
-      name: "Shadow Wraith",
-      level: 12,
-      health: 100,
-      img: "images/shadow-wraith.jpg"
-    },
-    {
-      name: "Bloodshade",
-      level: 15,
-      health: 120,
-      img: "images/bloodshade.jpg" 
-    },
-    {
-      name: "Dragon",
-      level: 20,
-      health: 300,
-      img: "images/dragon.jpg"
-    },
-    {
-        name: "Mimic",
-        level: 2,
-        health: 15,
-        img: "images/mimic.jpg"
-      }
-  ];
+  {
+    name: "Slime",
+    level: 2,
+    health: 15,
+    img: "images/slime.jpg",
+  },
+  {
+    name: "Giant Bat",
+    level: 3,
+    health: 25,
+    img: "images/giant-bat.jpg",
+  },
+  {
+    name: "Worm",
+    level: 4,
+    health: 30,
+    img: "images/worm.jpg",
+  },
+  {
+    name: "Mutant Rooster",
+    level: 5,
+    health: 35,
+    img: "images/mutant-rooster.jpg",
+  },
+  {
+    name: "Cave Spider",
+    level: 7,
+    health: 50,
+    img: "images/cave-spider.jpg",
+  },
+  {
+    name: "Cave Stalker",
+    level: 8,
+    health: 60,
+    img: "images/cave-stalker.jpg",
+  },
+  {
+    name: "Stone Golem",
+    level: 9,
+    health: 70,
+    img: "images/stone-golem.jpg",
+  },
+  {
+    name: "Cave Troll",
+    level: 10,
+    health: 80,
+    img: "images/cave-troll.jpg",
+  },
+  {
+    name: "Shadow Wraith",
+    level: 12,
+    health: 100,
+    img: "images/shadow-wraith.jpg",
+  },
+  {
+    name: "Bloodshade",
+    level: 15,
+    health: 120,
+    img: "images/bloodshade.jpg",
+  },
+  {
+    name: "Dragon",
+    level: 20,
+    health: 300,
+    img: "images/dragon.jpg",
+  },
+  {
+    name: "Mimic",
+    level: 2,
+    health: 15,
+    img: "images/mimic.jpg",
+  },
+];
 
-const DRAGON = monsters.find(monster => monster.name === "Dragon");
-const MIMIC = monsters.find(monster => monster.name === "Mimic");
+const DRAGON = monsters.find((monster) => monster.name === "Dragon");
+const MIMIC = monsters.find((monster) => monster.name === "Mimic");
 
 const locations = {
   town: {
     "button text": ["Go to store", "Visit cave", "Fight dragon"],
     "button functions": [goStore, goCave, fightDragon],
-    text: "You are in the town square. You see a sign that says \"Store\".",
-    img: "images/town_square.jpg"
+    text: 'You are in the town square. You see a sign that says "Store".',
+    img: "images/town_square.jpg",
   },
   store: {
-    "button text": ["Buy healing potion (10 gold)", "Buy weapon", "Return to town square"],
+    "button text": [
+      "Buy healing potion (10 gold)",
+      "Buy weapon",
+      "Return to town square",
+    ],
     "button functions": [buyHealth, buyWeapon, goTown],
     text: "You enter the store.",
-    img: "images/store.jpg"
+    img: "images/store.jpg",
   },
   fight: {
     "button text": ["Attack", "Run"],
     "button functions": [attack, randomCave],
-    text: "You are fighting a monster."
+    text: "You are fighting a monster.",
   },
   killMonster: {
     "button text": ["Continue exploring cave"],
     "button functions": [randomCave],
-    text: "You've defeated the monster! You gain experience points and gold."
+    text: "You've defeated the monster! You gain experience points and gold.",
   },
   lose: {
     "button text": ["REPLAY?", "REPLAY?", "REPLAY?"],
     "button functions": [restart, restart, restart],
-    text: "You die. &#x2620;"
+    text: "You die. &#x2620;",
   },
   win: {
-    "button text": ["REPLAY?", "REPLAY?", "REPLAY?"], 
-    "button functions": [restart, restart, restart], 
-    text: "You defeat the dragon! YOU WIN THE GAME! &#x1F389;" 
+    "button text": ["REPLAY?", "REPLAY?", "REPLAY?"],
+    "button functions": [restart, restart, restart],
+    text: "You defeat the dragon! YOU WIN THE GAME! &#x1F389;",
   },
   fightDragon: {
     "button text": ["Attack", "Run"],
     "button functions": [attack, goTown],
-    text: "You are fighting a monster."
-  }
+    text: "You are fighting a monster.",
+  },
 };
 
 const caveDoors = {
   "button text": ["Go left", "Go straight", "Go right"],
-  "button functions": [explore, explore, explore]
+  "button functions": [explore, explore, explore],
 };
 
 const caveLocations = {
-    entrance: {
-      "button text": ["Go left", "Go straight", "Go right", "Return to town"],
-      "button functions": [randomCave, randomCave, randomCave, goTown],
-      text: "The cave entrance is dimly lit, with three dark tunnels ahead",
-      img: "images/cave1.jpg"
-    },
-    cave2: {
-        ...caveDoors,
-        text: "The walls are damp, and the air feels colder.",
-        img: "images/cave2.jpg"
-      },
-      cave3: {
-        ...caveDoors,
-        text: "The tunnel widens slightly, with footprints visible on the ground.",
-        img: "images/cave-misc1.jpg"
-      },
-      cave4: {
-        ...caveDoors,
-        text: "Stalactites hang low, and the floor is uneven. You hear faint dripping sounds.",
-        img: "images/cave4.jpg"
-      },
-      cave6: {
-        ...caveDoors,
-        text: "The tunnel is narrow, with loose rocks underfoot.",
-        img: "images/cave-misc2.jpg"
-      },
-      cave8: {
-        ...caveDoors,
-        text: "The tunnel is narrow, with loose rocks underfoot.",
-        img: "images/cave-misc3.jpg"
-      },
-      cave10: {
-        ...caveDoors,
-        text: "The walls are covered in glowing moss, illuminating your way.",
-        img: "images/cave10.jpg"
-      },
-      cave11: {
-        ...caveDoors,
-        text: "Strange carvings depict an ancient story of dragons and treasure.",
-        img: "images/cave11.jpg"
-      },
-      exit: {
-        "button text": ["Re-enter cave", "Return to town"],
-        "button functions": [randomCave, goTown],
-        text: "You see the light of day and leave the cave safely.",
-        img: "images/cave-exit.jpg"
-      },
-      treasure: {
-        "button text": ["Open chest", "Turn back", "Continue Exploring"],
-        "button functions": [openTreasureChest, randomCave, randomCave],
-        text: "You've found a treasure chest! What would you like to do?",
-        img: "images/treasure-chest.jpg"
-      }
+  entrance: {
+    "button text": ["Go left", "Go straight", "Go right", "Return to town"],
+    "button functions": [randomCave, randomCave, randomCave, goTown],
+    text: "The cave entrance is dimly lit, with three dark tunnels ahead",
+    img: "images/cave1.jpg",
+  },
+  cave2: {
+    ...caveDoors,
+    text: "The walls are damp, and the air feels colder.",
+    img: "images/cave2.jpg",
+  },
+  cave3: {
+    ...caveDoors,
+    text: "The tunnel widens slightly, with footprints visible on the ground.",
+    img: "images/cave-misc1.jpg",
+  },
+  cave4: {
+    ...caveDoors,
+    text: "Stalactites hang low, and the floor is uneven. You hear faint dripping sounds.",
+    img: "images/cave4.jpg",
+  },
+  cave6: {
+    ...caveDoors,
+    text: "The tunnel is narrow, with loose rocks underfoot.",
+    img: "images/cave-misc2.jpg",
+  },
+  cave8: {
+    ...caveDoors,
+    text: "The tunnel is narrow, with loose rocks underfoot.",
+    img: "images/cave-misc3.jpg",
+  },
+  cave10: {
+    ...caveDoors,
+    text: "The walls are covered in glowing moss, illuminating your way.",
+    img: "images/cave10.jpg",
+  },
+  cave11: {
+    ...caveDoors,
+    text: "Strange carvings depict an ancient story of dragons and treasure.",
+    img: "images/cave11.jpg",
+  },
+  exit: {
+    "button text": ["Re-enter cave", "Return to town"],
+    "button functions": [randomCave, goTown],
+    text: "You see the light of day and leave the cave safely.",
+    img: "images/cave-exit.jpg",
+  },
+  treasure: {
+    "button text": ["Open chest", "Turn back", "Continue Exploring"],
+    "button functions": [openTreasureChest, randomCave, randomCave],
+    text: "You've found a treasure chest! What would you like to do?",
+    img: "images/treasure-chest.jpg",
+  },
 };
 
 // initialize buttons
@@ -223,9 +227,9 @@ button3.onclick = fightDragon;
 resetStats();
 
 function caveNav(room) {
-    update(caveLocations[room]);
-    currentRoom = room;
-    openedChest = 0;
+  update(caveLocations[room]);
+  currentRoom = room;
+  openedChest = 0;
 }
 
 // Decides what is behind a cave door
@@ -247,7 +251,9 @@ function explore() {
 }
 
 function randomCave() {
-  const rooms = Object.keys(caveLocations).filter(room => !["entrance", "exit", "treasure", currentRoom].includes(room));
+  const rooms = Object.keys(caveLocations).filter(
+    (room) => !["entrance", "exit", "treasure", currentRoom].includes(room),
+  );
   caveNav(rooms[Math.floor(Math.random() * rooms.length)]);
 }
 
@@ -269,8 +275,10 @@ function update(location) {
   // Update the "Buy Weapon" button only when you're in the store
   if (location === locations.store && currentWeapon < weapons.length - 1) {
     const nextWeapon = weapons[currentWeapon + 1]; // Get the next weapon
-    button2.innerText = "Buy " + nextWeapon.name + " (" + weaponCost(nextWeapon) + " gold)"; // Update the button text with weapon name and cost
-  } else if (location === locations.store) { // no better weapon to buy, so offer to sell instead
+    button2.innerText =
+      "Buy " + nextWeapon.name + " (" + weaponCost(nextWeapon) + " gold)"; // Update the button text with weapon name and cost
+  } else if (location === locations.store) {
+    // no better weapon to buy, so offer to sell instead
     button2.innerText = "Sell weapon for 15 gold";
     button2.onclick = sellWeapon;
   }
@@ -296,7 +304,7 @@ function goStore() {
 }
 
 function goCave() {
-    caveNav("entrance");
+  caveNav("entrance");
 }
 
 function showStats() {
@@ -353,11 +361,13 @@ function sellWeapon() {
 }
 
 function fightMimic() {
-    goFight(MIMIC);
+  goFight(MIMIC);
 }
 
 function fightRandomMonster() {
-  const caveMonsters = monsters.filter(monster => monster !== DRAGON && monster !== MIMIC);
+  const caveMonsters = monsters.filter(
+    (monster) => monster !== DRAGON && monster !== MIMIC,
+  );
   goFight(caveMonsters[Math.floor(Math.random() * caveMonsters.length)]);
 }
 
@@ -380,10 +390,12 @@ function goFight(newMonster) {
 
 function attack() {
   text.innerText = "The " + monster.name + " attacks.";
-  text.innerText += " You attack it with your " + weapons[currentWeapon].name + ".";
+  text.innerText +=
+    " You attack it with your " + weapons[currentWeapon].name + ".";
   health -= getMonsterAttackValue(monster.level);
   if (isMonsterHit()) {
-    monsterHealth -= weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;    
+    monsterHealth -=
+      weapons[currentWeapon].power + Math.floor(Math.random() * xp) + 1;
   } else {
     text.innerText += " You miss.";
   }
@@ -397,7 +409,8 @@ function attack() {
     } else {
       defeatMonster();
     }
-  } else if (Math.random() <= .05 && inventory.length !== 1) { // only while the fight is still going
+  } else if (Math.random() <= 0.05 && inventory.length !== 1) {
+    // only while the fight is still going
     text.innerText += " Your " + inventory.pop() + " breaks.";
     currentWeapon--;
     showStats();
@@ -405,12 +418,13 @@ function attack() {
 }
 
 function getMonsterAttackValue(level) {
-  const hit = (level * (Math.floor(Math.random() * 6)) - (Math.floor(Math.random() * xp)));
+  const hit =
+    level * Math.floor(Math.random() * 6) - Math.floor(Math.random() * xp);
   return hit > 0 ? hit : 0;
 }
 
 function isMonsterHit() {
-  return Math.random() > .2 || health < 20;
+  return Math.random() > 0.2 || health < 20;
 }
 
 function defeatMonster() {
@@ -424,43 +438,47 @@ function defeatMonster() {
 }
 
 function openTreasureChest() {
-    const chance = Math.floor(Math.random() * 100) + 1;
+  const chance = Math.floor(Math.random() * 100) + 1;
 
-    if (openedChest > 0){
-      text.innerHTML = "You've opened the chest already, it's empty!";
-    } else if (chance <= 50 || (chance >= 95 && currentWeapon === weapons.length - 1)) {
-        const goldGained = Math.floor(Math.random() * 25) + 1;
-        gold += goldGained;
-        showStats();
-        text.innerHTML = "You find " + goldGained + " gold!";
-        locationImage.src = "images/chest-gold.jpg";
-    } else if (chance < 80) {
-        const healthGained = Math.floor(Math.random() * 25) + 1;
-        health -= healthGained;
-        showStats();
-        locationImage.src = "images/chest-trap.jpg";
-        text.innerHTML = "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
+  if (openedChest > 0) {
+    text.innerHTML = "You've opened the chest already, it's empty!";
+  } else if (
+    chance <= 50 ||
+    (chance >= 95 && currentWeapon === weapons.length - 1)
+  ) {
+    const goldGained = Math.floor(Math.random() * 25) + 1;
+    gold += goldGained;
+    showStats();
+    text.innerHTML = "You find " + goldGained + " gold!";
+    locationImage.src = "images/chest-gold.jpg";
+  } else if (chance < 80) {
+    const healthGained = Math.floor(Math.random() * 25) + 1;
+    health -= healthGained;
+    showStats();
+    locationImage.src = "images/chest-trap.jpg";
+    text.innerHTML =
+      "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
-        // Change the variable once every second (1000 milliseconds) 
-        clearInterval(poisonTimer); // a new trap restarts the poison instead of stacking
-        const intervalId = poisonTimer = setInterval(poisonDamage, 1250); 
-        // To stop the interval after a certain time (e.g., 10 seconds), you can use clearInterval 
-        setTimeout(() => clearInterval(intervalId), 12500);
+    // Change the variable once every second (1000 milliseconds)
+    clearInterval(poisonTimer); // a new trap restarts the poison instead of stacking
+    const intervalId = (poisonTimer = setInterval(poisonDamage, 1250));
+    // To stop the interval after a certain time (e.g., 10 seconds), you can use clearInterval
+    setTimeout(() => clearInterval(intervalId), 12500);
 
-        if (health <= 0) {
-          lose();
-        }
-    } else if (chance < 95) {
-      fightMimic();
-    }else {
-      gainWeapon();
-      text.innerText = "YOU FOUND A NEW WEAPON!!!";
-      locationImage.src = "images/chest-weapon.jpg";
+    if (health <= 0) {
+      lose();
     }
-    openedChest ++;
+  } else if (chance < 95) {
+    fightMimic();
+  } else {
+    gainWeapon();
+    text.innerText = "YOU FOUND A NEW WEAPON!!!";
+    locationImage.src = "images/chest-weapon.jpg";
+  }
+  openedChest++;
 }
 
-function poisonDamage(){
+function poisonDamage() {
   health -= 1;
   showStats();
   if (health <= 0) {
