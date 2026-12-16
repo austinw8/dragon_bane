@@ -112,158 +112,124 @@ const monsters = [
 const DRAGON = monsters.findIndex(monster => monster.name === "Dragon");
 const MIMIC = monsters.findIndex(monster => monster.name === "Mimic");
 
-const locations = [
-  {
-    //location 0
-    name: "town square",
+const locations = {
+  town: {
     "button text": ["Go to store", "Visit cave", "Fight dragon"],
     "button functions": [goStore, goCave, fightDragon],
     text: "You are in the town square. You see a sign that says \"Store\".",
     img: "images/town_square.jpg"
   },
-  {
-    //location 1
-    name: "store",
+  store: {
     "button text": ["Buy healing potion (10 gold)", "Buy weapon (30 gold)", "Return to town square"],
     "button functions": [buyHealth, buyWeapon, goTown],
     text: "You enter the store.",
     img: "images/store.jpg"
   },
-  {
-    //location 2
-    name: "fight",
+  fight: {
     "button text": ["Attack", "Run"],
     "button functions": [attack, randomCave],
     text: "You are fighting a monster."
   },
-  {
-    //location 3
-    name: "kill monster",
+  killMonster: {
     "button text": ["Continue exploring cave"],
     "button functions": [randomCave],
     text: "You've defeated the monster! You gain experience points and gold."
   },
-  {
-    //location 4
-    name: "lose",
+  lose: {
     "button text": ["REPLAY?", "REPLAY?", "REPLAY?"],
     "button functions": [restart, restart, restart],
     text: "You die. &#x2620;"
   },
-  { 
-    //location 5
-    name: "win", 
+  win: {
     "button text": ["REPLAY?", "REPLAY?", "REPLAY?"], 
     "button functions": [restart, restart, restart], 
     text: "You defeat the dragon! YOU WIN THE GAME! &#x1F389;" 
   },
-  {
-    //location 6
-    name: "fight dragon",
+  fightDragon: {
     "button text": ["Attack", "Run"],
     "button functions": [attack, goTown],
     text: "You are fighting a monster."
   }
-];
+};
 
-const caveLocations = [
-    {
-      //location 0
-      name: "cave1",
+const caveLocations = {
+    entrance: {
       "button text": ["Go left", "Go straight", "Go right", "Return to town"],
-      "button functions": [() => caveNav(1), () => caveNav(3), () => caveNav(2), goTown],
+      "button functions": [() => caveNav("cave2"), () => caveNav("cave4"), () => caveNav("cave3"), goTown],
       text: "The cave entrance is dimly lit, with three dark tunnels ahead",
       img: "images/cave1.jpg"
     },
-    {
-      //location 1
-        name: "cave2",
+    cave2: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(9), fightRandomMonster, () => caveNav(4)],
+        "button functions": [() => caveNav("treasure"), fightRandomMonster, () => caveNav("cave6")],
         text: "The walls are damp, and the air feels colder. A faint glimmer can be seen to the left.",
         img: "images/cave2.jpg"
       },
-      {
-        //location 2
-        name: "cave3",
+      cave3: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(5), () => caveNav(6), fightRandomMonster],
+        "button functions": [() => caveNav("cave8"), () => caveNav("cave10"), fightRandomMonster],
         text: "The tunnel widens slightly, with footprints visible on the ground.",
         img: "images/cave-misc1.jpg"
       },
-      {
-        //location 3
-        name: "cave4",
+      cave4: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(7), () => caveNav(8), () => caveNav(9)],
+        "button functions": [() => caveNav("cave11"), () => caveNav("exit"), () => caveNav("treasure")],
         text: "Stalactites hang low, and the floor is uneven. You hear faint dripping sounds.",
         img: "images/cave4.jpg"
       },
-      {
-        //location 4
-        name: "cave6",
+      cave6: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [fightRandomMonster, () => caveNav(8), () => caveNav(9)],
+        "button functions": [fightRandomMonster, () => caveNav("exit"), () => caveNav("treasure")],
         text: "The tunnel is narrow, with loose rocks underfoot.",
         img: "images/cave-misc2.jpg"
       },
-      {
-        //location 5
-        name: "cave8",
+      cave8: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(0), fightRandomMonster, () => caveNav(9)],
+        "button functions": [() => caveNav("entrance"), fightRandomMonster, () => caveNav("treasure")],
         text: "The tunnel is narrow, with loose rocks underfoot.",
         img: "images/cave-misc3.jpg"
       },
-      {
-        //location 6
-        name: "cave10",
+      cave10: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(4), () => caveNav(8), () => caveNav(9)],
+        "button functions": [() => caveNav("cave6"), () => caveNav("exit"), () => caveNav("treasure")],
         text: "The walls are covered in glowing moss, illuminating your way.",
         img: "images/cave10.jpg"
       },
-      {
-        //location 7
-        name: "cave11",
+      cave11: {
         "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav(9), () => caveNav(8), () => caveNav(4)],
+        "button functions": [() => caveNav("treasure"), () => caveNav("exit"), () => caveNav("cave6")],
         text: "Strange carvings depict an ancient story of dragons and treasure.",
         img: "images/cave11.jpg"
       },
-      {
-        //location 8
-        name: "caveExit",
+      exit: {
         "button text": ["Re-enter cave", "Return to town"],
         "button functions": [randomCave, goTown],
         text: "You see the light of day and leave the cave safely.",
         img: "images/cave-exit.jpg"
       },
-      {
-        //location 9
-        name: "treasure",
+      treasure: {
         "button text": ["Open chest", "Turn back", "Continue Exploring"],
         "button functions": [openTreasureChest, randomCave, randomCave],
         text: "You've found a treasure chest! What would you like to do?",
         img: "images/treasure-chest.jpg"
       }
-];
+};
 
 // initialize buttons
 button1.onclick = goStore;
 button2.onclick = goCave;
 button3.onclick = fightDragon;
 
-function caveNav(index) {
-    update(caveLocations[index]);
-    locationImage.src = caveLocations[index].img;
+function caveNav(room) {
+    update(caveLocations[room]);
+    locationImage.src = caveLocations[room].img;
     locationImage.style.display = "block";
     openedChest = 0;
 }
 
-// Rooms 1 to 7 only: 0 is the entrance, 8 is the exit and 9 is the treasure room
 function randomCave() {
-  caveNav(Math.floor(Math.random() * 7) + 1);
+  const rooms = Object.keys(caveLocations).filter(room => !["entrance", "exit", "treasure"].includes(room));
+  caveNav(rooms[Math.floor(Math.random() * rooms.length)]);
 }
 
 function update(location) {
@@ -282,11 +248,11 @@ function update(location) {
   });
 
   // Update the "Buy Weapon" button only when you're in the store
-  if (location.name === "store" && currentWeapon < weapons.length - 1) {
+  if (location === locations.store && currentWeapon < weapons.length - 1) {
     const nextWeapon = weapons[currentWeapon + 1]; // Get the next weapon
     const nextWeaponCost = nextWeapon.power * 2.5; // Calculate the cost based on weapon power
     button2.innerText = "Buy " + nextWeapon.name + " (" + nextWeaponCost + " gold)"; // Update the button text with weapon name and cost
-  } else if (location.name === "store") { // no better weapon to buy, so offer to sell instead
+  } else if (location === locations.store) { // no better weapon to buy, so offer to sell instead
     button2.innerText = "Sell weapon for 15 gold";
     button2.onclick = sellWeapon;
   }
@@ -296,19 +262,19 @@ function update(location) {
 }
 
 function goTown() {
-  update(locations[0]);
-  locationImage.src = locations[0].img;
+  update(locations.town);
+  locationImage.src = locations.town.img;
   locationImage.style.display = "block";
 }
 
 function goStore() {
-  update(locations[1]);
-  locationImage.src = locations[1].img;
+  update(locations.store);
+  locationImage.src = locations.store.img;
 }
 
 function goCave() {
-    update(caveLocations[0]);
-    locationImage.src = caveLocations[0].img;
+    update(caveLocations.entrance);
+    locationImage.src = caveLocations.entrance.img;
     locationImage.style.display = "block";
 }
 
@@ -332,7 +298,7 @@ function buyWeapon() {
     gold -= nextWeaponCost;
     currentWeapon++;
     goldText.innerText = gold;
-    update(locations[1]); // refresh the button first, because this also resets the text
+    update(locations.store); // refresh the button first, because this also resets the text
     let newWeapon = weapons[currentWeapon].name;
     text.innerText = "You now have a " + newWeapon + ".";
     inventory.push(" " + newWeapon);
@@ -376,10 +342,8 @@ function fightDragon() {
 }
 
 function goFight() {
-  // Check if the monster is a dragon
-  const locationIndex = fighting === DRAGON ? 6 : 2;
-  // Update the location based on the monster type
-  update(locations[locationIndex]);  monsterStats.style.display = "block";
+  update(fighting === DRAGON ? locations.fightDragon : locations.fight);
+  monsterStats.style.display = "block";
   locationImage.style.display = "none";
   if (fighting === MIMIC) {
     text.innerHTML = "Oh no! It was a mimic disguised as a treasure chest!";
@@ -434,7 +398,7 @@ function defeatMonster() {
   xp += xpGained;
   goldText.innerText = gold;
   xpText.innerText = xp;
-  update(locations[3]);
+  update(locations.killMonster);
   text.innerHTML += `<br><strong>XP:</strong> ${xpGained} &nbsp; <strong>Gold:</strong> ${goldGained}`;
   locationImage.style.display = "none";
 }
@@ -489,13 +453,13 @@ function poisonDamage(){
 
 function lose() {
   clearInterval(poisonTimer);
-  update(locations[4]);
+  update(locations.lose);
   locationImage.style.display = "none";
 }
 
 function winGame() {
   clearInterval(poisonTimer);
-  update(locations[5]);
+  update(locations.win);
 }
 
 function restart() {
