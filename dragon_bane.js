@@ -368,14 +368,12 @@ function buyWeapon() {
       gold -= nextWeaponCost;
       currentWeapon++;
       goldText.innerText = gold;
+      update(locations[1]); // refresh the button first, because this also resets the text
       let newWeapon = weapons[currentWeapon].name;
       text.innerText = "You now have a " + newWeapon + ".";
       inventory.push(" " + newWeapon);
       text.innerText += " In your inventory you have: " + inventory;
       weapon.innerText = weapons[currentWeapon].name;
-
-      // Update the button text immediately after buying the weapon
-      update(locations[1]); // Call update to refresh the button text and other UI elements
 
     } else {
       text.innerText = "You do not have enough gold to buy a new weapon.";
