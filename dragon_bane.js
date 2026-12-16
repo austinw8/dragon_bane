@@ -278,12 +278,18 @@ function goCave() {
     caveNav("entrance");
 }
 
+function showStats() {
+  xpText.innerText = xp;
+  healthText.innerText = health;
+  goldText.innerText = gold;
+  currentWeaponText.innerText = weapons[currentWeapon].name;
+}
+
 function buyHealth() {
   if (gold >= 10) {
     gold -= 10;
     health += 10;
-    goldText.innerText = gold;
-    healthText.innerText = health;
+    showStats();
   } else {
     text.innerText = "You do not have enough gold to buy health.";
   }
@@ -297,7 +303,7 @@ function weaponCost(weapon) {
 function gainWeapon() {
   currentWeapon++;
   inventory.push(weapons[currentWeapon].name);
-  currentWeaponText.innerText = weapons[currentWeapon].name;
+  showStats();
 }
 
 function buyWeapon() {
@@ -305,7 +311,6 @@ function buyWeapon() {
 
   if (gold >= cost) {
     gold -= cost;
-    goldText.innerText = gold;
     gainWeapon();
     update(locations.store); // refresh the button first, because this also resets the text
     text.innerText = "You now have a " + weapons[currentWeapon].name + ".";
@@ -318,7 +323,7 @@ function buyWeapon() {
 function sellWeapon() {
   if (inventory.length > 1) {
     gold += 15;
-    goldText.innerText = gold;
+    showStats();
     text.innerText = "You sold a " + inventory.shift() + ".";
     text.innerText += " In your inventory you have: " + inventory.join(", ");
   } else {
@@ -361,7 +366,7 @@ function attack() {
   } else {
     text.innerText += " You miss.";
   }
-  healthText.innerText = health;
+  showStats();
   monsterHealthText.innerText = monsterHealth;
   if (health <= 0) {
     lose();
@@ -374,7 +379,7 @@ function attack() {
   } else if (Math.random() <= .05 && inventory.length !== 1) { // only while the fight is still going
     text.innerText += " Your " + inventory.pop() + " breaks.";
     currentWeapon--;
-    currentWeaponText.innerText = weapons[currentWeapon].name;
+    showStats();
   }
 }
 
@@ -392,8 +397,7 @@ function defeatMonster() {
   const xpGained = monster.level;
   gold += goldGained;
   xp += xpGained;
-  goldText.innerText = gold;
-  xpText.innerText = xp;
+  showStats();
   update(locations.killMonster);
   text.innerHTML += `<br><strong>XP:</strong> ${xpGained} &nbsp; <strong>Gold:</strong> ${goldGained}`;
 }
@@ -406,13 +410,13 @@ function openTreasureChest() {
     } else if (chance <= 50 || (chance >= 95 && currentWeapon === weapons.length - 1)) {
         const goldGained = Math.floor(Math.random() * 25) + 1;
         gold += goldGained;
-        goldText.innerText = gold;
+        showStats();
         text.innerHTML = "You find " + goldGained + " gold!";
         locationImage.src = "images/chest-gold.jpg";
     } else if (chance < 80) {
         const healthGained = Math.floor(Math.random() * 25) + 1;
         health -= healthGained;
-        healthText.innerText = health;
+        showStats();
         locationImage.src = "images/chest-trap.jpg";
         text.innerHTML = "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
@@ -437,7 +441,7 @@ function openTreasureChest() {
 
 function poisonDamage(){
   health -= 1;
-  healthText.innerText = health;
+  showStats();
   if (health <= 0) {
     lose();
   }
@@ -459,9 +463,6 @@ function restart() {
   gold = 50;
   currentWeapon = 0;
   inventory = [weapons[0].name];
-  currentWeaponText.innerText = weapons[currentWeapon].name;
-  goldText.innerText = gold;
-  healthText.innerText = health;
-  xpText.innerText = xp;
+  showStats();
   goTown();
 }
