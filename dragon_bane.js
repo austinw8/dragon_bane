@@ -426,8 +426,7 @@ function attack() {
     } else {
       defeatMonster();
     }
-  }
-  if (Math.random() <= .05 && inventory.length !== 1) {
+  } else if (Math.random() <= .05 && inventory.length !== 1) { // only while the fight is still going
     text.innerText += " Your " + inventory.pop() + " breaks.";
     currentWeapon--;
     currentWeaponText.innerText = weapons[currentWeapon].name;
