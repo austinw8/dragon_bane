@@ -41,91 +41,91 @@ const monsters = [
       name: "Slime",
       level: 2,
       health: 15,
-      img: "https://i.ibb.co/kHMB3pC/Slime.jpg"
+      img: "images/slime.jpg"
     },
     {
       name: "Giant Bat",
       level: 3,
       health: 25,
-      img: "https://i.ibb.co/W2B173s/Giant-Bat.jpg"
+      img: "images/giant-bat.jpg"
     },
     {
       name: "Worm",
       level: 4,
       health: 30,
-      img: "https://i.ibb.co/ZhVw7B8/Worm.jpg"
+      img: "images/worm.jpg"
     },
     {
       name: "Shrek",
       level: 5,
       health: 35,
-      img: "https://i.ibb.co/16RD2Z9/14.jpg"
+      img: "images/shrek.jpg"
     },
     {
       name: "Mutant Rooster",
       level: 5,
       health: 35,
-      img: "https://i.ibb.co/30BDNGs/Mutant-Rooster.jpg"
+      img: "images/mutant-rooster.jpg"
     },
     {
       name: "Rabbit of Caerbannog",
       level: 6,
       health: 40,
-      img: "https://i.ibb.co/DbkpkJ2/13.jpg"
+      img: "images/rabbit-of-caerbannog.jpg"
     },
     {
       name: "Cave Spider",
       level: 7,
       health: 50,
-      img: "https://i.ibb.co/yg7VNwP/Cave-Spider.jpg"
+      img: "images/cave-spider.jpg"
     },
     {
       name: "Cave Stalker",
       level: 8,
       health: 60,
-      img: "https://i.ibb.co/YWVMmgD/Cave-Stalker.jpg"
+      img: "images/cave-stalker.jpg"
     },
     {
       name: "Stone Golem",
       level: 9,
       health: 70,
-      img: "https://i.ibb.co/CHrYyfy/Stone-Golem.jpg"
+      img: "images/stone-golem.jpg"
     },
     {
       name: "Cave Troll",
       level: 10,
       health: 80,
-      img: "https://i.ibb.co/F5xHGs4/Cave-Troll.jpg"
+      img: "images/cave-troll.jpg"
     },
     {
       name: "Shadow Wraith",
       level: 12,
       health: 100,
-      img: "https://i.ibb.co/bJtZ58k/11.jpg"
+      img: "images/shadow-wraith.jpg"
     },
     {
       name: "Stay Puft Marshmallow Man",
       level: 14,
       health: 110,
-      img: "https://i.ibb.co/ZVvM9Jr/15.jpg"
+      img: "images/stay-puft.jpg"
     },
     {
       name: "Bloodshade",
       level: 15,
       health: 120,
-      img: "https://i.ibb.co/k3tG09B/Bloodshade.jpg" 
+      img: "images/bloodshade.jpg" 
     },
     {
       name: "Dragon",
       level: 20,
       health: 300,
-      img: "https://i.ibb.co/HDKhnN8/10.jpg"
+      img: "images/dragon.jpg"
     },
     {
         name: "Mimic",
         level: 2,
         health: 15,
-        img: "https://i.ibb.co/zH2Gfsx/12.jpg"
+        img: "images/mimic.jpg"
       }
   ];
 
@@ -136,7 +136,7 @@ const locations = [
     "button text": ["Go to store", "Visit cave", "Fight dragon"],
     "button functions": [goStore, goCave, fightDragon],
     text: "You are in the town square. You see a sign that says \"Store\".",
-    img: "https://thenerdd.com/wp-content/uploads/2021/05/1.jpg?w=1200"
+    img: "images/town-square.jpg"
   },
   {
     //location 1
@@ -144,7 +144,7 @@ const locations = [
     "button text": ["Buy healing potion (10 gold)", "Buy weapon (30 gold)", "Return to town square"],
     "button functions": [buyHealth, buyWeapon, goTown],
     text: "You enter the store.",
-    img: "https://www.dndspeak.com/wp-content/uploads/2021/04/Shop-1.jpg"
+    img: "images/store.jpg"
   },
   {
     //location 2
@@ -152,7 +152,7 @@ const locations = [
     "button text": ["Fight monster", "Find treasure chest", "Return to town square"],
     "button functions": [fightRandomMonster, openTreasureChest, goTown],
     text: "You enter the cave. What would you like to do?",
-    img: "https://t3.ftcdn.net/jpg/06/41/30/92/360_F_641309220_IfhzYNjdPVrVl4WIMSfxX2p0Yg4Jfnnn.jpg"
+    img: "images/cave1.jpg"
   },
   {
     //location 3
@@ -198,7 +198,7 @@ const caveLocations = [
       "button text": ["Go left", "Go straight", "Go right", "Return to town"],
       "button functions": [() => caveNav(1), () => caveNav(3), () => caveNav(2), goTown],
       text: "The cave entrance is dimly lit, with three dark tunnels ahead",
-      img: "https://i.ibb.co/wzx7KdZ/Cave1.jpg"
+      img: "images/cave1.jpg"
     },
     {
       //location 1
@@ -206,7 +206,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(9), fightRandomMonster, () => caveNav(4)],
         text: "The walls are damp, and the air feels colder. A faint glimmer can be seen to the left.",
-        img: "https://i.ibb.co/6DB6TnK/Cave2.jpg"
+        img: "images/cave2.jpg"
       },
       {
         //location 2
@@ -214,7 +214,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(5), () => caveNav(6), fightRandomMonster],
         text: "The tunnel widens slightly, with footprints visible on the ground.",
-        img: "https://i.ibb.co/HhmkDM9/Cave-Misc1.jpg"
+        img: "images/cave-misc1.jpg"
       },
       {
         //location 3
@@ -222,7 +222,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(7), () => caveNav(8), () => caveNav(9)],
         text: "Stalactites hang low, and the floor is uneven. You hear faint dripping sounds.",
-        img: "https://i.ibb.co/kQPBHzF/Cave4.jpg"
+        img: "images/cave4.jpg"
       },
       {
         //location 4
@@ -230,7 +230,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [fightRandomMonster, () => caveNav(8), () => caveNav(9)],
         text: "The tunnel is narrow, with loose rocks underfoot.",
-        img: "https://i.ibb.co/TrzFHxS/Cave-Misc2.jpg"
+        img: "images/cave-misc2.jpg"
       },
       {
         //location 5
@@ -238,7 +238,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(0), fightRandomMonster, () => caveNav(9)],
         text: "The tunnel is narrow, with loose rocks underfoot.",
-        img: "https://i.ibb.co/jMvjF8p/Cave-Misc3.jpg"
+        img: "images/cave-misc3.jpg"
       },
       {
         //location 6
@@ -246,7 +246,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(4), () => caveNav(8), () => caveNav(9)],
         text: "The walls are covered in glowing moss, illuminating your way.",
-        img: "https://i.ibb.co/kgCNqW6/Cave10.jpg"
+        img: "images/cave10.jpg"
       },
       {
         //location 7
@@ -254,7 +254,7 @@ const caveLocations = [
         "button text": ["Go left", "Go straight", "Go right"],
         "button functions": [() => caveNav(9), () => caveNav(8), () => caveNav(4)],
         text: "Strange carvings depict an ancient story of dragons and treasure.",
-        img: "https://i.ibb.co/86gdwF2/Cave11.jpg"
+        img: "images/cave11.jpg"
       },
       {
         //location 8
@@ -262,7 +262,7 @@ const caveLocations = [
         "button text": ["Re-enter cave", "Return to town"],
         "button functions": [() => caveNav(Math.floor(Math.random() * 7) + 1), goTown],
         text: "You see the light of day and leave the cave safely.",
-        img: "https://i.ibb.co/mXXkTpK/24.jpg"
+        img: "images/cave-exit.jpg"
       },
       {
         //location 9
@@ -270,7 +270,7 @@ const caveLocations = [
         "button text": ["Open chest", "Turn back", "Continue Exploring"],
         "button functions": [openTreasureChest, () => caveNav(Math.floor(Math.random() * 7) + 1), () => caveNav(Math.floor(Math.random() * 7) + 1)],
         text: "You've found a treasure chest! What would you like to do?",
-        img: "https://i.ibb.co/Qk37z85/25.jpg"
+        img: "images/treasure-chest.jpg"
       }
 ];
 
@@ -481,13 +481,13 @@ function openTreasureChest() {
         gold += goldGained;
         goldText.innerText = gold;
         text.innerHTML = "You find " + goldGained + " gold!";
-        locationImage.src = "https://i.ibb.co/pjytYk0/Untitled-2000-x-1000-px.jpg";
+        locationImage.src = "images/chest-gold.jpg";
     } else if (chance < 80) {
         const healthGained = Math.floor(Math.random() * 25) + 1;
         health -= healthGained;
         healthText.innerText = health;
         text.innerHTML = "It was a trap! You lose " + healthGained + " health.";
-        locationImage.src = "https://i.ibb.co/NSPk48W/26.jpg";
+        locationImage.src = "images/chest-trap.jpg";
         text.innerHTML = "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
         // Change the variable once every second (1000 milliseconds) 
@@ -507,7 +507,7 @@ function openTreasureChest() {
       text.innerText = "YOU FOUND A NEW WEAPON!!!";
       inventory.push(" " + newWeapon);
       weapon.innerText = weapons[currentWeapon].name;
-      locationImage.src = "https://i.ibb.co/CsqJqYh/Untitled-2000-x-1000-px-1.jpg";
+      locationImage.src = "images/chest-weapon.jpg";
     }
     openedChest ++;
 }
