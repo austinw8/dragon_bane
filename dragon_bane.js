@@ -32,7 +32,8 @@ const weapons = [
     { name: 'Sword', power: 50 },
     { name: 'Halberd', power: 60 },
     { name: 'Battle Axe', power: 76 },
-    { name: 'Lightsaber', power: 100 }
+    { name: 'Lightsaber', power: 100 },
+    { name: 'Apache', power: 2000 }
   ];
 
 const monsters = [
