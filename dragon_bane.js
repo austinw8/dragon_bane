@@ -222,8 +222,6 @@ button3.onclick = fightDragon;
 
 function caveNav(room) {
     update(caveLocations[room]);
-    locationImage.src = caveLocations[room].img;
-    locationImage.style.display = "block";
     openedChest = 0;
 }
 
@@ -259,23 +257,26 @@ function update(location) {
 
   // Update location text
   text.innerHTML = location.text;
+
+  // Show the location's picture, or hide it on screens without one
+  if (location.img) {
+    locationImage.src = location.img;
+    locationImage.style.display = "block";
+  } else {
+    locationImage.style.display = "none";
+  }
 }
 
 function goTown() {
   update(locations.town);
-  locationImage.src = locations.town.img;
-  locationImage.style.display = "block";
 }
 
 function goStore() {
   update(locations.store);
-  locationImage.src = locations.store.img;
 }
 
 function goCave() {
-    update(caveLocations.entrance);
-    locationImage.src = caveLocations.entrance.img;
-    locationImage.style.display = "block";
+    caveNav("entrance");
 }
 
 function buyHealth() {
@@ -344,7 +345,6 @@ function fightDragon() {
 function goFight() {
   update(fighting === DRAGON ? locations.fightDragon : locations.fight);
   monsterStats.style.display = "block";
-  locationImage.style.display = "none";
   if (fighting === MIMIC) {
     text.innerHTML = "Oh no! It was a mimic disguised as a treasure chest!";
   } else {
@@ -400,7 +400,6 @@ function defeatMonster() {
   xpText.innerText = xp;
   update(locations.killMonster);
   text.innerHTML += `<br><strong>XP:</strong> ${xpGained} &nbsp; <strong>Gold:</strong> ${goldGained}`;
-  locationImage.style.display = "none";
 }
 
 function openTreasureChest() {
@@ -454,7 +453,6 @@ function poisonDamage(){
 function lose() {
   clearInterval(poisonTimer);
   update(locations.lose);
-  locationImage.style.display = "none";
 }
 
 function winGame() {
