@@ -360,10 +360,6 @@ function sellWeapon() {
   }
 }
 
-function fightMimic() {
-  goFight(MIMIC);
-}
-
 function fightRandomMonster() {
   const caveMonsters = monsters.filter(
     (monster) => monster !== DRAGON && monster !== MIMIC,
@@ -459,17 +455,15 @@ function openTreasureChest() {
     text.innerHTML =
       "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
-    // Change the variable once every second (1000 milliseconds)
     clearInterval(poisonTimer); // a new trap restarts the poison instead of stacking
     const intervalId = (poisonTimer = setInterval(poisonDamage, 1250));
-    // To stop the interval after a certain time (e.g., 10 seconds), you can use clearInterval
     setTimeout(() => clearInterval(intervalId), 12500);
 
     if (health <= 0) {
       lose();
     }
   } else if (chance < 95) {
-    fightMimic();
+    goFight(MIMIC);
   } else {
     gainWeapon();
     text.innerText = "YOU FOUND A NEW WEAPON!!!";
