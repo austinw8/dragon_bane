@@ -1,10 +1,10 @@
-let xp = 0;
-let health = 100;
-let gold = 50;
-let currentWeapon = 0;
+let xp;
+let health;
+let gold;
+let currentWeapon;
 let monster;
 let monsterHealth;
-let inventory = ["Paper Clip"];
+let inventory;
 let openedChest = 0;
 let poisonTimer;
 
@@ -219,6 +219,8 @@ const caveLocations = {
 button1.onclick = goStore;
 button2.onclick = goCave;
 button3.onclick = fightDragon;
+
+resetStats();
 
 function caveNav(room) {
     update(caveLocations[room]);
@@ -457,12 +459,17 @@ function winGame() {
   update(locations.win);
 }
 
-function restart() {
+// The starting values for every game
+function resetStats() {
   xp = 0;
   health = 100;
   gold = 50;
   currentWeapon = 0;
   inventory = [weapons[0].name];
   showStats();
+}
+
+function restart() {
+  resetStats();
   goTown();
 }
