@@ -6,6 +6,7 @@ let fighting;
 let monsterHealth;
 let inventory = ["Paper Clip"];
 let openedChest = 0;
+let poisonTimer;
 
 const button1 = document.querySelector('#button1');
 const button2 = document.querySelector("#button2");
@@ -507,7 +508,8 @@ function openTreasureChest() {
         text.innerHTML = "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
         // Change the variable once every second (1000 milliseconds) 
-        const intervalId = setInterval(poisonDamage, 1250); 
+        clearInterval(poisonTimer); // a new trap restarts the poison instead of stacking
+        const intervalId = poisonTimer = setInterval(poisonDamage, 1250); 
         // To stop the interval after a certain time (e.g., 10 seconds), you can use clearInterval 
         setTimeout(() => clearInterval(intervalId), 12500);
 
@@ -530,14 +532,19 @@ function openTreasureChest() {
 function poisonDamage(){
   health -= 1;
   healthText.innerText = health;
+  if (health <= 0) {
+    lose();
+  }
 }
 
 function lose() {
+  clearInterval(poisonTimer);
   update(locations[5]);
   locationImage.style.display = "none";
 }
 
 function winGame() {
+  clearInterval(poisonTimer);
   update(locations[6]);
 }
 
