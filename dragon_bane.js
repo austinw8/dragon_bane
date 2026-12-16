@@ -6,6 +6,8 @@ let monster;
 let monsterHealth;
 let inventory;
 let openedChest = 0;
+let currentRoom;
+let justFoundChest;
 let poisonTimer;
 
 const button1 = document.querySelector('#button1');
@@ -152,52 +154,50 @@ const locations = {
   }
 };
 
+const caveDoors = {
+  "button text": ["Go left", "Go straight", "Go right"],
+  "button functions": [explore, explore, explore]
+};
+
 const caveLocations = {
     entrance: {
       "button text": ["Go left", "Go straight", "Go right", "Return to town"],
-      "button functions": [() => caveNav("cave2"), () => caveNav("cave4"), () => caveNav("cave3"), goTown],
+      "button functions": [randomCave, randomCave, randomCave, goTown],
       text: "The cave entrance is dimly lit, with three dark tunnels ahead",
       img: "images/cave1.jpg"
     },
     cave2: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("treasure"), fightRandomMonster, () => caveNav("cave6")],
-        text: "The walls are damp, and the air feels colder. A faint glimmer can be seen to the left.",
+        ...caveDoors,
+        text: "The walls are damp, and the air feels colder.",
         img: "images/cave2.jpg"
       },
       cave3: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("cave8"), () => caveNav("cave10"), fightRandomMonster],
+        ...caveDoors,
         text: "The tunnel widens slightly, with footprints visible on the ground.",
         img: "images/cave-misc1.jpg"
       },
       cave4: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("cave11"), () => caveNav("exit"), () => caveNav("treasure")],
+        ...caveDoors,
         text: "Stalactites hang low, and the floor is uneven. You hear faint dripping sounds.",
         img: "images/cave4.jpg"
       },
       cave6: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [fightRandomMonster, () => caveNav("exit"), () => caveNav("treasure")],
+        ...caveDoors,
         text: "The tunnel is narrow, with loose rocks underfoot.",
         img: "images/cave-misc2.jpg"
       },
       cave8: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("entrance"), fightRandomMonster, () => caveNav("treasure")],
+        ...caveDoors,
         text: "The tunnel is narrow, with loose rocks underfoot.",
         img: "images/cave-misc3.jpg"
       },
       cave10: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("cave6"), () => caveNav("exit"), () => caveNav("treasure")],
+        ...caveDoors,
         text: "The walls are covered in glowing moss, illuminating your way.",
         img: "images/cave10.jpg"
       },
       cave11: {
-        "button text": ["Go left", "Go straight", "Go right"],
-        "button functions": [() => caveNav("treasure"), () => caveNav("exit"), () => caveNav("cave6")],
+        ...caveDoors,
         text: "Strange carvings depict an ancient story of dragons and treasure.",
         img: "images/cave11.jpg"
       },
@@ -224,11 +224,30 @@ resetStats();
 
 function caveNav(room) {
     update(caveLocations[room]);
+    currentRoom = room;
     openedChest = 0;
 }
 
+// Decides what is behind a cave door
+function explore() {
+  const roll = Math.random() * 100;
+  const chestAllowed = !justFoundChest; // the first door after a chest is never another chest
+  justFoundChest = false;
+
+  if (roll < 20) {
+    fightRandomMonster();
+  } else if (roll < 40) {
+    caveNav("exit");
+  } else if (roll < 55 && chestAllowed) {
+    justFoundChest = true;
+    caveNav("treasure");
+  } else {
+    randomCave();
+  }
+}
+
 function randomCave() {
-  const rooms = Object.keys(caveLocations).filter(room => !["entrance", "exit", "treasure"].includes(room));
+  const rooms = Object.keys(caveLocations).filter(room => !["entrance", "exit", "treasure", currentRoom].includes(room));
   caveNav(rooms[Math.floor(Math.random() * rooms.length)]);
 }
 
@@ -466,6 +485,7 @@ function resetStats() {
   gold = 50;
   currentWeapon = 0;
   inventory = [weapons[0].name];
+  justFoundChest = false;
   showStats();
 }
 
