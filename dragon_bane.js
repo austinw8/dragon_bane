@@ -56,22 +56,10 @@ const monsters = [
       img: "images/worm.jpg"
     },
     {
-      name: "Shrek",
-      level: 5,
-      health: 35,
-      img: "images/shrek.jpg"
-    },
-    {
       name: "Mutant Rooster",
       level: 5,
       health: 35,
       img: "images/mutant-rooster.jpg"
-    },
-    {
-      name: "Rabbit of Caerbannog",
-      level: 6,
-      health: 40,
-      img: "images/rabbit-of-caerbannog.jpg"
     },
     {
       name: "Cave Spider",
@@ -104,12 +92,6 @@ const monsters = [
       img: "images/shadow-wraith.jpg"
     },
     {
-      name: "Stay Puft Marshmallow Man",
-      level: 14,
-      health: 110,
-      img: "images/stay-puft.jpg"
-    },
-    {
       name: "Bloodshade",
       level: 15,
       health: 120,
@@ -129,6 +111,9 @@ const monsters = [
       }
   ];
 
+const DRAGON = monsters.findIndex(monster => monster.name === "Dragon");
+const MIMIC = monsters.findIndex(monster => monster.name === "Mimic");
+
 const locations = [
   {
     //location 0
@@ -136,7 +121,7 @@ const locations = [
     "button text": ["Go to store", "Visit cave", "Fight dragon"],
     "button functions": [goStore, goCave, fightDragon],
     text: "You are in the town square. You see a sign that says \"Store\".",
-    img: "images/town-square.jpg"
+    img: "images/town_square.jpg"
   },
   {
     //location 1
@@ -387,7 +372,7 @@ function sellWeapon() {
 }
 
 function fightMimic() {
-    fighting = 14;
+    fighting = MIMIC;
     goFight();
 }
 
@@ -401,17 +386,17 @@ function fightRandomMonster() {
 }
 
 function fightDragon() {
-  fighting = 13;
+  fighting = DRAGON;
   goFight();
 }
 
 function goFight() {
   // Check if the monster is a dragon
-  const locationIndex = monsters[fighting].name.toLowerCase() === "dragon" ? 7 : 3;
+  const locationIndex = fighting === DRAGON ? 7 : 3;
   // Update the location based on the monster type
   update(locations[locationIndex]);  monsterStats.style.display = "block";
   locationImage.style.display = "none";
-  if (fighting === 14) {
+  if (fighting === MIMIC) {
     text.innerHTML = "Oh no! It was a mimic disguised as a treasure chest!";
   } else {
     text.innerHTML = "You are fighting a monster.";
@@ -436,7 +421,7 @@ function attack() {
   if (health <= 0) {
     lose();
   } else if (monsterHealth <= 0) {
-    if (fighting === 13) {
+    if (fighting === DRAGON) {
       winGame();
     } else {
       defeatMonster();
