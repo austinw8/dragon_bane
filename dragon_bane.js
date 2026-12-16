@@ -12,7 +12,6 @@ const button1 = document.querySelector('#button1');
 const button2 = document.querySelector("#button2");
 const button3 = document.querySelector("#button3");
 const button4 = document.querySelector("#button4");
-const button5 = document.querySelector("#button5");
 const text = document.querySelector("#text");
 const xpText = document.querySelector("#xpText");
 const healthText = document.querySelector("#healthText");
@@ -21,7 +20,6 @@ const currentWeaponText = document.querySelector("#weapon");
 const monsterStats = document.querySelector("#monsterStats");
 const monsterName = document.querySelector("#monsterName");
 const monsterHealthText = document.querySelector("#monsterHealth");
-const imgElement = document.querySelector("#monsterImage");
 const locationImage = document.querySelector("#locationImage");
 
 const weapons = [
@@ -133,42 +131,34 @@ const locations = [
   },
   {
     //location 2
-    name: "cave",
-    "button text": ["Fight monster", "Find treasure chest", "Return to town square"],
-    "button functions": [fightRandomMonster, openTreasureChest, goTown],
-    text: "You enter the cave. What would you like to do?",
-    img: "images/cave1.jpg"
-  },
-  {
-    //location 3
     name: "fight",
     "button text": ["Attack", "Run"],
     "button functions": [attack, randomCave],
     text: "You are fighting a monster."
   },
   {
-    //location 4
+    //location 3
     name: "kill monster",
     "button text": ["Continue exploring cave"],
     "button functions": [randomCave],
     text: "You've defeated the monster! You gain experience points and gold."
   },
   {
-    //location 5
+    //location 4
     name: "lose",
     "button text": ["REPLAY?", "REPLAY?", "REPLAY?"],
     "button functions": [restart, restart, restart],
     text: "You die. &#x2620;"
   },
   { 
-    //location 6
+    //location 5
     name: "win", 
     "button text": ["REPLAY?", "REPLAY?", "REPLAY?"], 
     "button functions": [restart, restart, restart], 
     text: "You defeat the dragon! YOU WIN THE GAME! &#x1F389;" 
   },
   {
-    //location 7
+    //location 6
     name: "fight dragon",
     "button text": ["Attack", "Run"],
     "button functions": [attack, goTown],
@@ -278,13 +268,7 @@ function randomCave() {
 
 function update(location) {
   monsterStats.style.display = "none";
-  const buttons = [button1, button2, button3, button4, button5];
-
-    // // Reset button texts and visibility
-    // buttons.forEach(button => {
-    //   button.innerText = ""; // Clear text
-    //   button.style.display = "none"; // Hide all buttons initially
-    // });
+  const buttons = [button1, button2, button3, button4];
 
   // Loop through the buttons and update based on location["button text"]
   buttons.forEach((button, index) => {
@@ -315,10 +299,6 @@ function goTown() {
   update(locations[0]);
   locationImage.src = locations[0].img;
   locationImage.style.display = "block";
-
-  // Hide the last two buttons
-  button4.style.display = "none";
-  button5.style.display = "none";
 }
 
 function goStore() {
@@ -397,7 +377,7 @@ function fightDragon() {
 
 function goFight() {
   // Check if the monster is a dragon
-  const locationIndex = fighting === DRAGON ? 7 : 3;
+  const locationIndex = fighting === DRAGON ? 6 : 2;
   // Update the location based on the monster type
   update(locations[locationIndex]);  monsterStats.style.display = "block";
   locationImage.style.display = "none";
@@ -440,7 +420,6 @@ function attack() {
 
 function getMonsterAttackValue(level) {
   const hit = (level * (Math.floor(Math.random() * 6)) - (Math.floor(Math.random() * xp)));
-  console.log(hit);
   return hit > 0 ? hit : 0;
 }
 
@@ -455,7 +434,7 @@ function defeatMonster() {
   xp += xpGained;
   goldText.innerText = gold;
   xpText.innerText = xp;
-  update(locations[4]);
+  update(locations[3]);
   text.innerHTML += `<br><strong>XP:</strong> ${xpGained} &nbsp; <strong>Gold:</strong> ${goldGained}`;
   locationImage.style.display = "none";
 }
@@ -475,7 +454,6 @@ function openTreasureChest() {
         const healthGained = Math.floor(Math.random() * 25) + 1;
         health -= healthGained;
         healthText.innerText = health;
-        text.innerHTML = "It was a trap! You lose " + healthGained + " health.";
         locationImage.src = "images/chest-trap.jpg";
         text.innerHTML = "It was a trap! You lose " + healthGained + " health, AND ARE POISONED!";
 
@@ -511,13 +489,13 @@ function poisonDamage(){
 
 function lose() {
   clearInterval(poisonTimer);
-  update(locations[5]);
+  update(locations[4]);
   locationImage.style.display = "none";
 }
 
 function winGame() {
   clearInterval(poisonTimer);
-  update(locations[6]);
+  update(locations[5]);
 }
 
 function restart() {
