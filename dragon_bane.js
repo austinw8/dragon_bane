@@ -2,7 +2,7 @@ let xp = 0;
 let health = 100;
 let gold = 50;
 let currentWeapon = 0;
-let fighting;
+let monster;
 let monsterHealth;
 let inventory = ["Paper Clip"];
 let openedChest = 0;
@@ -120,7 +120,7 @@ const locations = {
     img: "images/town_square.jpg"
   },
   store: {
-    "button text": ["Buy healing potion (10 gold)", "Buy weapon (30 gold)", "Return to town square"],
+    "button text": ["Buy healing potion (10 gold)", "Buy weapon", "Return to town square"],
     "button functions": [buyHealth, buyWeapon, goTown],
     text: "You enter the store.",
     img: "images/store.jpg"
@@ -248,8 +248,7 @@ function update(location) {
   // Update the "Buy Weapon" button only when you're in the store
   if (location === locations.store && currentWeapon < weapons.length - 1) {
     const nextWeapon = weapons[currentWeapon + 1]; // Get the next weapon
-    const nextWeaponCost = nextWeapon.power * 2.5; // Calculate the cost based on weapon power
-    button2.innerText = "Buy " + nextWeapon.name + " (" + nextWeaponCost + " gold)"; // Update the button text with weapon name and cost
+    button2.innerText = "Buy " + nextWeapon.name + " (" + weaponCost(nextWeapon) + " gold)"; // Update the button text with weapon name and cost
   } else if (location === locations.store) { // no better weapon to buy, so offer to sell instead
     button2.innerText = "Sell weapon for 15 gold";
     button2.onclick = sellWeapon;
@@ -290,22 +289,27 @@ function buyHealth() {
   }
 }
 
+function weaponCost(weapon) {
+  return weapon.power * 2.5;
+}
+
+// Gives the player the next weapon in the list
+function gainWeapon() {
+  currentWeapon++;
+  inventory.push(weapons[currentWeapon].name);
+  currentWeaponText.innerText = weapons[currentWeapon].name;
+}
+
 function buyWeapon() {
-  // Calculate the next weapon's cost
-  const nextWeapon = weapons[currentWeapon + 1];
-  const nextWeaponCost = nextWeapon.power * 2.5;
+  const cost = weaponCost(weapons[currentWeapon + 1]);
 
-  if (gold >= nextWeaponCost) {
-    gold -= nextWeaponCost;
-    currentWeapon++;
+  if (gold >= cost) {
+    gold -= cost;
     goldText.innerText = gold;
+    gainWeapon();
     update(locations.store); // refresh the button first, because this also resets the text
-    let newWeapon = weapons[currentWeapon].name;
-    text.innerText = "You now have a " + newWeapon + ".";
-    inventory.push(" " + newWeapon);
-    text.innerText += " In your inventory you have: " + inventory;
-    weapon.innerText = weapons[currentWeapon].name;
-
+    text.innerText = "You now have a " + weapons[currentWeapon].name + ".";
+    text.innerText += " In your inventory you have: " + inventory.join(", ");
   } else {
     text.innerText = "You do not have enough gold to buy a new weapon.";
   }
@@ -315,9 +319,8 @@ function sellWeapon() {
   if (inventory.length > 1) {
     gold += 15;
     goldText.innerText = gold;
-    let currentWeapon = inventory.shift();
-    text.innerText = "You sold a " + currentWeapon + ".";
-    text.innerText += " In your inventory you have: " + inventory;
+    text.innerText = "You sold a " + inventory.shift() + ".";
+    text.innerText += " In your inventory you have: " + inventory.join(", ");
   } else {
     text.innerText = "Don't sell your only weapon!";
   }
@@ -336,7 +339,8 @@ function fightDragon() {
   goFight(DRAGON);
 }
 
-function goFight(monster) {
+function goFight(newMonster) {
+  monster = newMonster;
   update(monster === DRAGON ? locations.fightDragon : locations.fight);
   monsterStats.style.display = "block";
   if (monster === MIMIC) {
@@ -424,11 +428,8 @@ function openTreasureChest() {
     } else if (chance < 95) {
       fightMimic();
     }else {
-      currentWeapon++;
-      let newWeapon = weapons[currentWeapon].name;
+      gainWeapon();
       text.innerText = "YOU FOUND A NEW WEAPON!!!";
-      inventory.push(" " + newWeapon);
-      weapon.innerText = weapons[currentWeapon].name;
       locationImage.src = "images/chest-weapon.jpg";
     }
     openedChest ++;
