@@ -157,8 +157,8 @@ const locations = [
   {
     //location 3
     name: "fight",
-    "button text": ["Attack", "Dodge", "Run"],
-    "button functions": [attack, dodge, () => caveNav(Math.floor(Math.random() * 7) + 1)],
+    "button text": ["Attack", "Run"],
+    "button functions": [attack, () => caveNav(Math.floor(Math.random() * 7) + 1)],
     text: "You are fighting a monster."
   },
   {
@@ -191,8 +191,8 @@ const locations = [
   },
   {
     name: "fight dragon",
-    "button text": ["Attack", "Dodge", "Run"],
-    "button functions": [attack, dodge, goTown],
+    "button text": ["Attack", "Run"],
+    "button functions": [attack, goTown],
     text: "You are fighting a monster."
   }
 ];
@@ -469,10 +469,6 @@ function isMonsterHit() {
   return Math.random() > .2 || health < 20;
 }
 
-function dodge() {
-  text.innerText = "You dodge the attack from the " + monsters[fighting].name;
-}
-
 function defeatMonster() {
   const goldGained = Math.floor(monsters[fighting].level * 6.7);
   const xpGained = monsters[fighting].level;
@@ -550,7 +546,7 @@ function restart() {
   health = 100;
   gold = 50;
   currentWeapon = 0;
-  inventory = ["stick"];
+  inventory = [weapons[0].name];
   currentWeaponText.innerText = weapons[currentWeapon].name;
   goldText.innerText = gold;
   healthText.innerText = health;
