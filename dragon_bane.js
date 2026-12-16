@@ -143,14 +143,14 @@ const locations = [
     //location 3
     name: "fight",
     "button text": ["Attack", "Run"],
-    "button functions": [attack, () => caveNav(Math.floor(Math.random() * 7) + 1)],
+    "button functions": [attack, randomCave],
     text: "You are fighting a monster."
   },
   {
     //location 4
     name: "kill monster",
     "button text": ["Continue exploring cave"],
-    "button functions": [() => caveNav(Math.floor(Math.random() * 7) + 1)],
+    "button functions": [randomCave],
     text: "You've defeated the monster! You gain experience points and gold."
   },
   {
@@ -245,7 +245,7 @@ const caveLocations = [
         //location 8
         name: "caveExit",
         "button text": ["Re-enter cave", "Return to town"],
-        "button functions": [() => caveNav(Math.floor(Math.random() * 7) + 1), goTown],
+        "button functions": [randomCave, goTown],
         text: "You see the light of day and leave the cave safely.",
         img: "images/cave-exit.jpg"
       },
@@ -253,7 +253,7 @@ const caveLocations = [
         //location 9
         name: "treasure",
         "button text": ["Open chest", "Turn back", "Continue Exploring"],
-        "button functions": [openTreasureChest, () => caveNav(Math.floor(Math.random() * 7) + 1), () => caveNav(Math.floor(Math.random() * 7) + 1)],
+        "button functions": [openTreasureChest, randomCave, randomCave],
         text: "You've found a treasure chest! What would you like to do?",
         img: "images/treasure-chest.jpg"
       }
@@ -269,6 +269,11 @@ function caveNav(index) {
     locationImage.src = caveLocations[index].img;
     locationImage.style.display = "block";
     openedChest = 0;
+}
+
+// Rooms 1 to 7 only: 0 is the entrance, 8 is the exit and 9 is the treasure room
+function randomCave() {
+  caveNav(Math.floor(Math.random() * 7) + 1);
 }
 
 function update(location) {
