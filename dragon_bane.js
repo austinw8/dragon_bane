@@ -493,7 +493,7 @@ function openTreasureChest() {
 
     if (openedChest > 0){
       text.innerHTML = "You've opened the chest already, it's empty!";
-    } else if (chance <= 50) {
+    } else if (chance <= 50 || (chance >= 95 && currentWeapon === weapons.length - 1)) {
         const goldGained = Math.floor(Math.random() * 25) + 1;
         gold += goldGained;
         goldText.innerText = gold;
